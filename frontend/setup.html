@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Tracking</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<div id="map" style="width:100%;height:100vh;"></div>
+
+<script>
+const phone = new URLSearchParams(window.location.search).get("user");
+
+async function loadLocation() {
+    const res = await fetch(
+        "http://127.0.0.1:8000/user/location/" + phone
+    );
+
+    const data = await res.json();
+
+    const map = new google.maps.Map(
+        document.getElementById("map"),
+        {
+            zoom:15,
+            center:{
+                lat:data.lat,
+                lng:data.lon
+            }
+        }
+    );
+
+    new google.maps.Marker({
+        position:{
+            lat:data.lat,
+            lng:data.lon
+        },
+        map:map
+    });
+}
+
+setInterval(loadLocation,5000);
+</script>
+
+</body>
+</html>
